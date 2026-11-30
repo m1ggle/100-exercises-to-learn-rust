@@ -8,7 +8,13 @@ struct Ticket {
 
 // TODO: Implement the `PartialEq` trait for `Ticket`.
 
-impl PartialEq for Ticket {}
+impl PartialEq for Ticket {
+    fn eq(&self, _other: &Ticket) -> bool {
+        (self.description == _other.description)
+            && (self.status == _other.status)
+            && (self.title == _other.title)
+    }
+}
 
 #[cfg(test)]
 mod tests {

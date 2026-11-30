@@ -12,6 +12,31 @@
 // interested in learning more about it.
 // You don't have to though: it's perfectly okay to write three separate
 // implementations manually. Venture further only if you're curious.
+pub trait Power<Exponent> {
+    type Output;
+    fn power(&self, power: Exponent) -> Self::Output;
+}
+
+impl Power<u16> for u32 {
+    type Output = u32;
+    fn power(&self, power: u16) -> Self::Output {
+        self.pow(u32::from(power))
+    }
+}
+
+impl Power<u32> for u32 {
+    type Output = u32;
+    fn power(&self, n: u32) -> Self::Output {
+        self.pow(n)
+    }
+}
+
+impl<'a> Power<&'a u32> for u32 {
+    type Output = u32;
+    fn power(&self, n: &'a u32) -> Self::Output {
+        self.pow(*n)
+    }
+}
 
 #[cfg(test)]
 mod tests {

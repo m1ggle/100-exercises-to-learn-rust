@@ -8,3 +8,121 @@
 //   It should be possible to print its debug representation.
 //
 // Tests are located in the `tests` folder—pay attention to the visibility of your types and methods.
+use std::ops::Add;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub struct SaturatingU16 {
+    value: u16,
+}
+
+impl From<u16> for SaturatingU16 {
+    fn from(value: u16) -> Self {
+        SaturatingU16 { value }
+    }
+}
+
+impl From<u8> for SaturatingU16 {
+    fn from(value: u8) -> Self {
+        SaturatingU16 {
+            value: value.into(),
+        }
+    }
+}
+
+impl From<&u16> for SaturatingU16 {
+    fn from(value: &u16) -> Self {
+        SaturatingU16 { value: *value }
+    }
+}
+
+impl From<&u8> for SaturatingU16 {
+    fn from(value: &u8) -> Self {
+        SaturatingU16 {
+            value: (*value).into(),
+        }
+    }
+}
+
+impl From<SaturatingU16> for u16 {
+    fn from(value: SaturatingU16) -> Self {
+        value.value
+    }
+}
+
+impl Add<u16> for SaturatingU16 {
+    type Output = SaturatingU16;
+    fn add(self, rhs: u16) -> SaturatingU16 {
+        SaturatingU16 {
+            value: self.value.saturating_add(rhs),
+        }
+    }
+}
+
+impl Add<u8> for SaturatingU16 {
+    type Output = SaturatingU16;
+    fn add(self, rhs: u8) -> SaturatingU16 {
+        SaturatingU16 {
+            value: self.value.saturating_add(rhs.into()),
+        }
+    }
+}
+
+impl Add<&u16> for SaturatingU16 {
+    type Output = SaturatingU16;
+    fn add(self, rhs: &u16) -> SaturatingU16 {
+        SaturatingU16 {
+            value: self.value.saturating_add(*rhs),
+        }
+    }
+}
+
+impl Add<&u8> for SaturatingU16 {
+    type Output = SaturatingU16;
+    fn add(self, rhs: &u8) -> SaturatingU16 {
+        SaturatingU16 {
+            value: self.value.saturating_add((*rhs).into()),
+        }
+    }
+}
+
+impl Add<SaturatingU16> for SaturatingU16 {
+    type Output = SaturatingU16;
+    fn add(self, rhs: SaturatingU16) -> SaturatingU16 {
+        SaturatingU16 {
+            value: self.value.saturating_add(rhs.value),
+        }
+    }
+}
+
+impl Add<&SaturatingU16> for SaturatingU16 {
+    type Output = SaturatingU16;
+    fn add(self, rhs: &SaturatingU16) -> SaturatingU16 {
+        SaturatingU16 {
+            value: self.value.saturating_add(*&(rhs).value),
+        }
+    }
+}
+
+impl PartialEq<u16> for SaturatingU16 {
+    fn eq(&self, other: &u16) -> bool {
+        self.value == *other
+    }
+}
+
+impl PartialEq<SaturatingU16> for u16 {
+    fn eq(&self, other: &SaturatingU16) -> bool {
+        *self == other.value
+    }
+}
+
+impl PartialOrd<u16> for SaturatingU16 {
+    fn partial_cmp(&self, other: &u16) -> Option<std::cmp::Ordering> {
+        Some(self.value.cmp(other))
+    }
+}
+
+impl PartialOrd<SaturatingU16> for u16 {
+    fn partial_cmp(&self, other: &SaturatingU16) -> Option<std::cmp::Ordering> {
+        Some(self.cmp(&other.value))
+    }
+}
